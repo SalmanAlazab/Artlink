@@ -1,0 +1,16 @@
+/vendor
+/node_modules
+/public/uploads/artworks/*
+!/public/uploads/artworks/.gitkeep
+/storage/*.key
+/storage/framework/cache/*
+!/storage/framework/cache/.gitkeep
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitkeep
+/storage/framework/views/*
+!/storage/framework/views/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/bootstrap/cache/*.php
+.env
+.phpunit.result.cache

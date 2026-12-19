@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" role="img" aria-label="Artlink">
+  <rect width="52" height="52" x="2" y="2" rx="14" fill="#0E294B"/>
+  <path d="M18 39 L28 15 L38 39" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="28" cy="31" r="4.5" fill="#F26430"/>
+  <text x="66" y="38" font-family="Cairo, 'IBM Plex Sans Arabic', Arial, sans-serif" font-size="30" font-weight="800" fill="#0E294B" letter-spacing="-0.5">
+    Art<tspan fill="#F26430">link</tspan>
+  </text>
+</svg>

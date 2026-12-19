@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve existing static files directly (CSS, JS, SVG, uploads)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Route all other requests to the stateless front controller
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>

@@ -1,0 +1,143 @@
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: artlink-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/artlink:ro
+      - ./public/uploads:/var/www/artlink/public/uploads:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      app:
+        condition: service_started
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: artlink-app
+    volumes:
+      - ./:/var/www/artlink
+    environment:
+      APP_NAME: Artlink
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8080
+      APP_KEY: ${APP_KEY:-base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
+      DB_CONNECTION: sqlsrv
+      DB_HOST: sqlserver
+      DB_PORT: "1433"
+      DB_DATABASE: ArtlinkDB
+      DB_USERNAME: sa
+      DB_PASSWORD: ${DB_PASSWORD:-Artlink!Pass2026}
+      DB_ENCRYPT: "yes"
+      DB_TRUST_SERVER_CERTIFICATE: "true"
+      CACHE_STORE: ${CACHE_STORE:-redis}
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-redis}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      ARTLINK_ADMIN_TOKEN: ${ARTLINK_ADMIN_TOKEN:-dev-admin-token-change-me}
+      ARTLINK_UPLOAD_TOKEN: ${ARTLINK_UPLOAD_TOKEN:-dev-upload-token-change-me}
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  queue-media:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: artlink-queue-media
+    command: ["php", "artisan", "queue:work", "redis", "--queue=media", "--tries=3", "--timeout=45", "--sleep=1"]
+    volumes:
+      - ./:/var/www/artlink
+    environment:
+      APP_ENV: local
+      APP_KEY: ${APP_KEY:-base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
+      DB_CONNECTION: sqlsrv
+      DB_HOST: sqlserver
+      DB_PORT: "1433"
+      DB_DATABASE: ArtlinkDB
+      DB_USERNAME: sa
+      DB_PASSWORD: ${DB_PASSWORD:-Artlink!Pass2026}
+      DB_ENCRYPT: "yes"
+      DB_TRUST_SERVER_CERTIFICATE: "true"
+      CACHE_STORE: ${CACHE_STORE:-redis}
+      QUEUE_CONNECTION: redis
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  queue-analytics:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: artlink-queue-analytics
+    command: ["php", "artisan", "queue:work", "redis", "--queue=analytics", "--tries=2", "--timeout=10", "--sleep=1"]
+    volumes:
+      - ./:/var/www/artlink
+    environment:
+      APP_ENV: local
+      APP_KEY: ${APP_KEY:-base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
+      DB_CONNECTION: sqlsrv
+      DB_HOST: sqlserver
+      DB_PORT: "1433"
+      DB_DATABASE: ArtlinkDB
+      DB_USERNAME: sa
+      DB_PASSWORD: ${DB_PASSWORD:-Artlink!Pass2026}
+      DB_ENCRYPT: "yes"
+      DB_TRUST_SERVER_CERTIFICATE: "true"
+      CACHE_STORE: ${CACHE_STORE:-redis}
+      QUEUE_CONNECTION: redis
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: artlink-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD:-Artlink!Pass2026}
+    ports:
+      - "1433:1433"
+    volumes:
+      - artlink_sql_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: artlink-redis
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  artlink_sql_data:

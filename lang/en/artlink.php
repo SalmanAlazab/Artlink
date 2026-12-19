@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'site_name'            => 'Artlink',
+    'tagline'              => 'Connecting Clients Directly with Creative Designers',
+    'hero_badge'           => 'Curated Creative Showcase & Direct Contact',
+    'hero_title'           => 'Discover Designer Portfolios & Connect Directly',
+    'hero_subtitle'        => 'Explore curated brand identity, UI/UX, and packaging works — then reach the designer directly via WhatsApp or Email with zero middlemen.',
+    'nav_explore'          => 'Explore Works',
+    'switch_language'      => 'العربية',
+    'search_placeholder'   => 'Search artworks or keywords...',
+    'search_button'        => 'Search',
+    'sort_latest'          => 'Latest',
+    'sort_featured'        => 'Featured',
+    'clear_filters'        => 'Show All',
+    'all_categories'       => 'All Categories',
+    'featured_badge'       => 'Featured',
+    'verified_designer'    => 'Verified Designer',
+    'view_portfolio'       => 'Designer Profile',
+    'published_on'         => 'Published',
+    'category_label'       => 'Category',
+    'contact_designer'     => 'Direct Contact',
+    'contact_hint'         => 'Reach out directly to the designer through your preferred channel:',
+    'results_count'        => 'Showing :shown of :total artworks',
+    'empty_title'          => 'No matching artworks found',
+    'empty_subtitle'       => 'Try switching the category or refining your search query to browse more work.',
+    'pagination_prev'      => 'Previous',
+    'pagination_next'      => 'Next',
+    'pagination_status'    => 'Page :page of :total',
+    'back_to_gallery'      => 'Back to Gallery',
+    'designer_works_title' => 'Published Artworks',
+    'about_artwork'        => 'About This Artwork',
+    'footer_rights'        => 'All rights reserved to Artlink.',
+];

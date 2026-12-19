@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'site_name'            => 'آرتلينك | Artlink',
+    'tagline'              => 'جسر الإبداع بين المصممين والعملاء',
+    'hero_badge'           => 'منصة عرض الأعمال والتواصل المباشر',
+    'hero_title'           => 'اكتشف أعمال المصممين وتواصل معهم مباشرة',
+    'hero_subtitle'        => 'استعرض أحدث أعمال الهوية البصرية، واجهات المستخدم، والتغليف، وتواصل فوراً مع المصمم عبر واتساب أو البريد الإلكتروني دون وسطاء.',
+    'nav_explore'          => 'استكشف الأعمال',
+    'switch_language'      => 'English',
+    'search_placeholder'   => 'ابحث عن عمل أو تخصص...',
+    'search_button'        => 'بحث',
+    'sort_latest'          => 'الأحدث',
+    'sort_featured'        => 'المميزة',
+    'clear_filters'        => 'عرض الكل',
+    'all_categories'       => 'جميع التصنيفات',
+    'featured_badge'       => 'عمل مميز',
+    'verified_designer'    => 'مصمم موثّق',
+    'view_portfolio'       => 'ملف المصمم',
+    'published_on'         => 'تاريخ النشر',
+    'category_label'       => 'التصنيف',
+    'contact_designer'     => 'تواصل مباشر مع المصمم',
+    'contact_hint'         => 'اختر وسيلة التواصل المناسبة لبدء المحادثة مباشرة:',
+    'results_count'        => 'عرض :shown من أصل :total عمل إبداعي',
+    'empty_title'          => 'لا توجد أعمال مطابقة حالياً',
+    'empty_subtitle'       => 'جرّب تغيير التصنيف أو كلمة البحث لاستعراض بقية الأعمال.',
+    'pagination_prev'      => 'السابق',
+    'pagination_next'      => 'التالي',
+    'pagination_status'    => 'صفحة :page من :total',
+    'back_to_gallery'      => 'العودة إلى المعرض',
+    'designer_works_title' => 'أعمال المصمم المنشورة',
+    'about_artwork'        => 'عن هذا العمل',
+    'footer_rights'        => 'جميع الحقوق محفوظة لمنصة آرتلينك (Artlink).',
+];

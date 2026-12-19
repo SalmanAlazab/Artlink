@@ -1,0 +1,6 @@
+# Disable script execution inside public/uploads/ as defense-in-depth
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+RemoveHandler .php .phtml .phar
+Options -ExecCGI -Indexes
