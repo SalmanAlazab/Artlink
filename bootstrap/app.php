@@ -30,6 +30,9 @@ return Application::configure(basePath: dirname(__DIR__))
         __DIR__ . '/../app/Console/Commands',
     ])
     ->withMiddleware(function (Middleware $middleware): void {
+        // Trust Render.com / reverse-proxy X-Forwarded-Proto & X-Forwarded-For headers for HTTPS & client IP
+        $middleware->trustProxies(at: '*');
+
         $middleware->append(RequestIdAndSecurityHeadersMiddleware::class);
 
         $middleware->group('public_web', [
